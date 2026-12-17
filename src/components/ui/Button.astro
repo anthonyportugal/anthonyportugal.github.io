@@ -43,7 +43,7 @@ const Tag = href ? 'a' : 'button';
     align-items: center;
     justify-content: center;
     gap: var(--san-space-2);
-    border: var(--san-border-width-hairline) solid transparent;
+    border: var(--san-border-width-sm) solid transparent;
     border-radius: var(--san-radius-md);
     font: var(--san-type-label-lg);
     text-decoration: none;
@@ -100,7 +100,7 @@ const Tag = href ? 'a' : 'button';
   /* Stone: raised surface held by lead. */
   [data-variant='secondary'] {
     background: var(--san-surface-raised-1);
-    border-color: var(--san-lead);
+    border-color: var(--san-border);
     color: var(--san-text);
 
     &:hover {
@@ -111,7 +111,7 @@ const Tag = href ? 'a' : 'button';
 
   [data-variant='outline'] {
     background: transparent;
-    border-color: var(--san-lead);
+    border-color: var(--san-border);
     color: var(--san-text);
 
     &:hover {

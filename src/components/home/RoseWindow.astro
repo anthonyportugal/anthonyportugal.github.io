@@ -2,6 +2,7 @@
 import {
   flavors as paletteFlavors,
   pigments as palettePigments,
+  type PigmentId,
 } from '@sanctuary-ds/tokens/palette';
 import type { UiStrings } from '../../i18n/ui';
 
@@ -69,10 +70,12 @@ const tracery = pigments.map((_, i) => ({
 // Gilt roundels crown the tip of each petal.
 const roundels = pigments.map((_, i) => polar(ROUNDEL_RING, i * step));
 
-const petals = pigments.map((pigment, index) => ({
+const petals = (
+  Object.entries(palettePigments) as [PigmentId, (typeof palettePigments)[PigmentId]][]
+).map(([pigment, data], index) => ({
   pigment,
   name: pigmentName(pigment),
-  tones: palettePigments[pigment as keyof typeof palettePigments].tones,
+  tones: data.tones,
   d: lancet(index * step, step / 2, INNER, SHOULDER, TIP),
 }));
 ---
@@ -259,17 +262,17 @@ const petals = pigments.map((pigment, index) => ({
   }
 
   .lead {
-    fill: var(--san-lead-came);
+    fill: var(--san-border-came);
   }
 
   .roundel {
     fill: var(--san-glass-gilt);
-    stroke: var(--san-lead-came);
+    stroke: var(--san-border-came);
     stroke-width: 1;
   }
 
   .tracery {
-    stroke: var(--san-lead-came);
+    stroke: var(--san-border-came);
     stroke-width: 2;
     stroke-linejoin: round;
   }
@@ -314,7 +317,7 @@ const petals = pigments.map((pigment, index) => ({
   /* Unlit glass: darker and quieter, but still glass, not a hole in the stone. */
   .petal {
     filter: saturate(0.85) brightness(0.75);
-    stroke: var(--san-lead-came);
+    stroke: var(--san-border-came);
     stroke-width: 2.5;
     stroke-linejoin: round;
     transition:
@@ -337,13 +340,13 @@ const petals = pigments.map((pigment, index) => ({
 
   .hub-ring {
     fill: var(--san-surface-raised-2);
-    stroke: var(--san-lead-came);
+    stroke: var(--san-border-came);
     stroke-width: 2.5;
   }
 
   .hub-glass {
     fill: var(--san-accent);
-    stroke: var(--san-lead-came);
+    stroke: var(--san-border-came);
     stroke-width: 2;
   }
 
@@ -377,7 +380,7 @@ const petals = pigments.map((pigment, index) => ({
 
   .status {
     min-height: 1.5em;
-    color: var(--san-accent-ink);
+    color: var(--san-accent-text);
     font: var(--san-type-code-sm);
   }
 </style>

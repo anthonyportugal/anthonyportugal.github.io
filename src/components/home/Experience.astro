@@ -62,8 +62,8 @@ const positions = (await getLocalized('experience', lang)).sort((a, b) =>
       content: '';
       position: absolute;
       inset: var(--san-space-2) auto var(--san-space-2) 0.3rem;
-      width: var(--san-border-width-came);
-      background: var(--san-lead);
+      width: var(--san-border-width-md);
+      background: var(--san-border);
     }
   }
 
@@ -85,7 +85,7 @@ const positions = (await getLocalized('experience', lang)).sort((a, b) =>
       left: 0;
       width: 0.75rem;
       height: 0.75rem;
-      border: var(--san-border-width-came) solid var(--san-lead-came);
+      border: var(--san-border-width-md) solid var(--san-border-came);
       border-radius: var(--san-radius-full);
       background: var(--san-surface-raised-3);
     }
@@ -110,7 +110,7 @@ const positions = (await getLocalized('experience', lang)).sort((a, b) =>
 
   .company {
     margin: var(--san-space-1) 0 0;
-    color: var(--san-accent-ink);
+    color: var(--san-accent-text);
     font: var(--san-type-title-md);
   }
 
