@@ -86,6 +86,11 @@ const en = {
       visitSite: 'Visit apsemble.com',
       viewGithub: 'GitHub',
     },
+    readCase: 'Read case study',
+    backToWork: 'Back to selected work',
+    otherCases: 'More case studies',
+    caseMetricsLabel: 'Measured impact',
+    caseStackLabel: 'Technologies',
     rose: {
       label: 'The twelve Sanctuary pigments arranged as a rose window',
       petalLabel: 'Light the page through {pigment} glass',
@@ -155,22 +160,22 @@ const en = {
       {
         title: 'Spec before prompt',
         description:
-          'Every task starts from a written spec that keeps the requirement in its original words, with acceptance criteria and the check that proves them. Agents work from it task by task (Organic Driven Development), not from a chat history.',
+          'Every task starts from a written spec with acceptance criteria and the verification command that proves them (Organic Driven Development).',
       },
       {
         title: 'The author never approves its own work',
         description:
-          'Each change is assessed for risk. Risky ones go to independent reviewer agents that only see the frozen diff and leave a receipt of what they checked (receipt-driven development).',
+          'Risky changes go to independent reviewer agents that only inspect the frozen diff and verify behavior against the spec.',
       },
       {
         title: 'Context is engineered, not hoped for',
         description:
-          'MCP servers give agents a code graph and current documentation; Engram keeps decisions across sessions, so each session starts from what was decided instead of from zero.',
+          'MCP servers give agents a structural code graph and up-to-date docs; Engram preserves decisions across sessions.',
       },
       {
         title: 'I own what ships',
         description:
-          'Agents propose; I verify the result where it runs, sign the commits and decide when to push. Nothing reaches main without my review.',
+          'Agents propose; I verify in the target runtime, sign the commits and decide when to publish.',
       },
     ],
     stackTitle: 'Stack',
@@ -301,6 +306,11 @@ const es: UiStrings = {
       visitSite: 'Visitar apsemble.com',
       viewGithub: 'GitHub',
     },
+    readCase: 'Ver caso de estudio',
+    backToWork: 'Volver al trabajo seleccionado',
+    otherCases: 'Más casos de estudio',
+    caseMetricsLabel: 'Impacto medido',
+    caseStackLabel: 'Tecnologías',
     rose: {
       label: 'Los doce pigmentos de Sanctuary dispuestos como un rosetón',
       petalLabel: 'Iluminar la página a través del vidrio {pigment}',
@@ -370,22 +380,22 @@ const es: UiStrings = {
       {
         title: 'Especificación antes que prompt',
         description:
-          'Cada tarea parte de una especificación escrita que conserva el requisito con sus palabras originales, con criterios de aceptación y la verificación que los demuestra. Los agentes trabajan sobre ella tarea por tarea (Organic Driven Development), no sobre un historial de chat.',
+          'Cada tarea parte de una especificación escrita con criterios de aceptación y el comando de verificación que los demuestra (Organic Driven Development).',
       },
       {
         title: 'El autor nunca aprueba su propio trabajo',
         description:
-          'Cada cambio se evalúa por riesgo. Los riesgosos pasan por agentes revisores independientes que solo ven el diff congelado y dejan un recibo de lo que revisaron (receipt-driven development).',
+          'Los cambios riesgosos pasan por agentes revisores independientes que inspeccionan el diff congelado frente a la especificación.',
       },
       {
         title: 'El contexto se diseña, no se espera',
         description:
-          'Los servidores MCP dan a los agentes un grafo del código y documentación actualizada; Engram conserva las decisiones entre sesiones, así cada sesión parte de lo decidido y no de cero.',
+          'Los servidores MCP dan a los agentes un grafo estructural del código y docs al día; Engram conserva las decisiones entre sesiones.',
       },
       {
         title: 'Lo que se publica es mi responsabilidad',
         description:
-          'Los agentes proponen; yo verifico el resultado donde se ejecuta, firmo los commits y decido cuándo publicar. Nada llega a main sin mi revisión.',
+          'Los agentes proponen; yo verifico en el entorno de ejecución, firmo los commits y decido cuándo publicar.',
       },
     ],
     stackTitle: 'Stack',

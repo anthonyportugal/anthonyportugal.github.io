@@ -4,6 +4,7 @@ import Button from '../ui/Button.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 import RoseWindow from './RoseWindow.astro';
 import { getLocalized } from '../../lib/content';
+import { caseStudyUrl, projectSlug } from '../../lib/slugs';
 import { links, useUi, type Lang } from '../../i18n/ui';
 
 interface Props {
@@ -73,22 +74,39 @@ const projects = (await getLocalized('projects', lang)).sort((a, b) => a.data.or
   </article>
 
   <ul class="cases">
-    {projects.map(({ data }) => (
-      <li class="case" data-reveal>
-        <span class="kicker">
-          {data.category} · {data.period}
-        </span>
-        <h3 class="case-title">{data.title}</h3>
-        <p class="case-text">{data.summary}</p>
-        <p class="case-meta">
-          {data.role} · {data.organization}
-        </p>
-        <p class="metric">
-          <strong>{data.metric.value}</strong>
-          <span>{data.metric.label}</span>
-        </p>
-      </li>
-    ))}
+    {projects.map(({ id, data }) => {
+      const slug = projectSlug(id);
+      return (
+        <li class="case" data-reveal>
+          <a href={caseStudyUrl(lang, id)} class="case-link">
+            <span class="kicker">
+              {data.category} · {data.period}
+            </span>
+            <h3 class="case-title" style={`view-transition-name: case-title-${slug}`}>
+              {data.title}
+            </h3>
+            <p class="case-text">{data.summary}</p>
+            <p class="case-meta">
+              {data.role} · {data.organization}
+            </p>
+            <ul class="case-tags">
+              {data.tags.slice(0, 3).map((tag) => (
+                <li>{tag}</li>
+              ))}
+            </ul>
+            <div class="metric">
+              <div>
+                <strong>{data.metric.value}</strong>
+                <span>{data.metric.label}</span>
+              </div>
+              <span class="read-more" aria-hidden="true">
+                {t.readCase} →
+              </span>
+            </div>
+          </a>
+        </li>
+      );
+    })}
   </ul>
 </Section>
 
@@ -188,7 +206,7 @@ const projects = (await getLocalized('projects', lang)).sort((a, b) => a.data.or
     margin-top: var(--san-space-5);
   }
 
-  /* Case studies as panes, each with a glass edge. */
+  /* Case studies as navigable panes, each with a glass edge. */
   .cases {
     display: grid;
     gap: var(--san-space-6);
@@ -200,15 +218,13 @@ const projects = (await getLocalized('projects', lang)).sort((a, b) => a.data.or
   .case {
     position: relative;
     display: flex;
-    flex-direction: column;
-    gap: var(--san-space-4);
-    padding: var(--san-space-8);
     border: var(--san-border-width-sm) solid var(--san-border);
     border-radius: var(--san-radius-lg);
     background: var(--san-surface-raised-1);
     transition:
       border-color var(--san-duration-base) var(--san-ease-standard),
-      box-shadow var(--san-duration-base) var(--san-ease-standard);
+      box-shadow var(--san-duration-base) var(--san-ease-standard),
+      transform var(--san-duration-fast) var(--san-ease-standard);
 
     &::before {
       content: '';
@@ -222,7 +238,23 @@ const projects = (await getLocalized('projects', lang)).sort((a, b) => a.data.or
     &:hover {
       border-color: var(--san-accent);
       box-shadow: var(--san-cast-sm), var(--san-elevation-3);
+      transform: translateY(-2px);
     }
+
+    &:hover .read-more {
+      color: var(--san-accent-text);
+      transform: translateX(2px);
+    }
+  }
+
+  .case-link {
+    display: flex;
+    flex-direction: column;
+    gap: var(--san-space-4);
+    width: 100%;
+    padding: var(--san-space-8);
+    color: inherit;
+    text-decoration: none;
 
     & .kicker {
       color: var(--san-text-subtle);
@@ -247,7 +279,29 @@ const projects = (await getLocalized('projects', lang)).sort((a, b) => a.data.or
     color: var(--san-text-subtle);
   }
 
+  .case-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--san-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    & li {
+      padding: var(--san-space-0-5) var(--san-space-2);
+      border-radius: var(--san-radius-sm);
+      background: var(--san-surface-sunken);
+      color: var(--san-text-subtle);
+      font: var(--san-type-code-sm);
+    }
+  }
+
   .metric {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--san-space-3);
     margin: auto 0 0;
     padding-top: var(--san-space-4);
     border-top: var(--san-border-width-sm) solid var(--san-border-subtle);
@@ -257,11 +311,20 @@ const projects = (await getLocalized('projects', lang)).sort((a, b) => a.data.or
       font: var(--san-type-headline-lg);
     }
 
-    & span {
+    & span:not(.read-more) {
       display: block;
       color: var(--san-text-subtle);
       font: var(--san-type-label-md);
     }
+  }
+
+  .read-more {
+    color: var(--san-text-muted);
+    font: var(--san-type-label-md);
+    white-space: nowrap;
+    transition:
+      color var(--san-duration-fast) var(--san-ease-standard),
+      transform var(--san-duration-fast) var(--san-ease-standard);
   }
 
   @media (min-width: 768px) {
