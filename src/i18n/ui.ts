@@ -90,6 +90,7 @@ const en = {
       label: 'The twelve Sanctuary pigments arranged as a rose window',
       petalLabel: 'Light the page through {pigment} glass',
       hubLabel: 'Change the hour of the light',
+      glazingLabel: 'Glazing mode',
       hint: 'Touch a petal to relight this page; the center changes the hour.',
     },
   },
@@ -198,9 +199,11 @@ const en = {
     titleBefore: 'Have a project',
     titleEmphasis: 'in mind?',
     description:
-      'I am open to new projects. The fastest way to reach me is a message on LinkedIn; my code lives on GitHub.',
+      'I am open to new projects. Reach out directly on LinkedIn, copy my email in one click, or browse my code on GitHub.',
     linkedin: 'Message me on LinkedIn',
     github: 'Browse my GitHub',
+    copyEmail: 'Copy email',
+    copiedEmail: 'Email copied!',
     location: 'Peru · UTC−5',
   },
   footer: {
@@ -295,6 +298,7 @@ const es: UiStrings = {
       label: 'Los doce pigmentos de Sanctuary dispuestos como un rosetón',
       petalLabel: 'Iluminar la página a través del vidrio {pigment}',
       hubLabel: 'Cambiar la hora de la luz',
+      glazingLabel: 'Tipo de vidriado',
       hint: 'Toca un pétalo para iluminar la página; el centro cambia la hora.',
     },
   },
@@ -403,9 +407,11 @@ const es: UiStrings = {
     titleBefore: '¿Tienes un proyecto',
     titleEmphasis: 'en mente?',
     description:
-      'Estoy abierto a nuevos proyectos. La forma más rápida de contactarme es un mensaje por LinkedIn; mi código está en GitHub.',
+      'Estoy abierto a nuevos proyectos. Escríbeme por LinkedIn, copia mi correo en un clic o revisa mi código en GitHub.',
     linkedin: 'Escríbeme por LinkedIn',
     github: 'Ver mi GitHub',
+    copyEmail: 'Copiar email',
+    copiedEmail: '¡Email copiado!',
     location: 'Perú · UTC−5',
   },
   footer: {
@@ -430,6 +436,7 @@ export function homeUrl(lang: Lang): string {
 }
 
 export const links = {
+  email: 'anthonyportugalrobles@gmail.com',
   github: 'https://github.com/anthonyportugal',
   linkedin: 'https://www.linkedin.com/in/bruceeanthonyportugalrobles/',
   sanctuaryRepo: 'https://github.com/sanctuary-ds',

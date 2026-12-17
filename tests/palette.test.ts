@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { flavors, pigments } from '@sanctuary-ds/tokens/palette';
+import { flavors, glazings, pigments } from '@sanctuary-ds/tokens/palette';
 
 // The layout and the rose window read these parts of the palette. A new release
 // of the tokens that renames or drops one must fail here, not at render time.
@@ -17,6 +17,13 @@ test('every flavor has a name and a surface color for the rose window', () => {
   for (const [id, flavor] of Object.entries(flavors)) {
     assert.ok(flavor.name, `${id} has no name`);
     assert.match(flavor.colors.surface.hex, HEX, `${id} has no surface hex`);
+  }
+});
+
+test('the palette exposes the three Sanctuary glazings', () => {
+  assert.deepEqual(Object.keys(glazings).sort(), ['flashed', 'grisaille', 'pot-metal']);
+  for (const [id, glazing] of Object.entries(glazings)) {
+    assert.ok(glazing.name, `${id} has no name`);
   }
 });
 
