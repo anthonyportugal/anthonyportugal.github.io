@@ -14,7 +14,7 @@ const en = {
   meta: {
     title: 'Anthony Portugal | Software Engineer & Frontend Architect',
     description:
-      'Anthony Portugal (Anthony Portugal Robles), software engineer and frontend architect from Peru. Decoupled architectures (Clean Architecture, SOLID), Design Systems governance (DTCG, WCAG AA), CI/CD, Linux and AI-assisted engineering. Creator of Sanctuary.',
+      'Anthony Portugal (Anthony Portugal Robles), software engineer and frontend architect from Peru. Decoupled architectures (Clean Architecture, SOLID), Design Systems governance (DTCG, WCAG AA), CI/CD, Linux and AI-assisted engineering. Creator of Sanctuary & APsemble.',
     jobTitle: 'Software Engineer & Frontend Architect',
     imageAlt:
       'Anthony Portugal, software engineer and frontend architect, looking out of a café window',
@@ -29,19 +29,37 @@ const en = {
     toggle: 'Toggle navigation menu',
   },
   hero: {
-    inscription: 'Software engineer · Frontend architect',
+    inscription: 'Frontend architect · Tech lead · Design systems',
     first: 'Anthony',
     last: 'Portugal',
     statement: 'I design systems that teams can build on.',
     ledeBefore:
-      'Software engineer and frontend architect from Peru with 7+ years across frontend, backend and infrastructure. I lead technical teams, design decoupled architectures with Clean Architecture and SOLID, govern design systems, and integrate AI agents under engineering rigor. Creator of',
-    ledeAfter: ', a design system of stone, glass and light.',
+      'I help teams and businesses ship design systems, resilient frontend architectures and multiplatform products. Creator of',
+    ledeBetween: 'and founder of',
+    ledeAfter: '.',
     ctaWork: 'See selected work',
     ctaContact: 'Get in touch',
     facts: [
       { value: '7+ yrs', label: 'in production software' },
       { value: 'Tech lead', label: '2024 – 2026 · multiplatform team' },
       { value: '1 codebase', label: '→ Android, iOS, Windows, Linux, macOS' },
+    ],
+    pillars: [
+      {
+        title: 'Design Systems & Tokens',
+        description:
+          'Multi-tier DTCG tokens, Figma-to-code governance, Lit Web Components and WCAG AA tooling.',
+      },
+      {
+        title: 'Frontend & Multiplatform',
+        description:
+          'Scalable web, mobile and desktop apps in TypeScript, Vue, React, Astro, Flutter and Tauri.',
+      },
+      {
+        title: 'Leadership & AI Workflow',
+        description:
+          'Clean Architecture, SemVer CI/CD delivery and spec-driven AI engineering with human ownership.',
+      },
     ],
     portraitAlt: 'Anthony Portugal at a café window, looking out at the street',
     availability: 'Open to new projects',
@@ -53,10 +71,20 @@ const en = {
     titleAfter: ', shipped to production.',
     featuredEyebrow: 'Featured · Open source',
     sanctuaryDescription:
-      'An open-source design system of stone, glass and light: DTCG 2025.10 tokens with four flavors and twelve pigments, every one checked for WCAG AA contrast. Includes a Lit web components library and ports for desktop tools (foot, MangoWM, Waybar). This site is built with it.',
-    sanctuaryTags: ['DTCG 2025.10', 'OKLCH', 'Lit Web Components', 'Ports'],
+      'An open-source design system of stone, glass and light: OKLCH & DTCG 2025.10 tokens with four flavors, twelve pigments and three glazings, paired with Lit 3 Web Components and desktop ports (foot, MangoWM, Waybar)—verified for WCAG AA contrast. This site runs on it.',
+    sanctuaryTags: ['DTCG 2025.10', 'OKLCH', 'Lit 3 Web Components', 'WCAG AA', 'Ports'],
     sanctuaryRepo: 'View on GitHub',
     sanctuaryPlayground: 'Open playground',
+    sanctuaryDocs: 'Read docs',
+    apsemble: {
+      eyebrow: 'Independent Studio · Modular Software',
+      title: 'APsemble',
+      description:
+        'My independent software studio building focused, modular business systems—like StockHub (sales & inventory)—powered by Sanctuary tokens, clean domain boundaries and typed contracts.',
+      tags: ['Sanctuary Tokens', 'Clean Architecture', 'StockHub', 'Typed Contracts'],
+      visitSite: 'Visit apsemble.com',
+      viewGithub: 'GitHub',
+    },
     rose: {
       label: 'The twelve Sanctuary pigments arranged as a rose window',
       petalLabel: 'Light the page through {pigment} glass',
@@ -190,7 +218,7 @@ const es: UiStrings = {
   meta: {
     title: 'Anthony Portugal | Ingeniero de Software y Arquitecto Frontend',
     description:
-      'Anthony Portugal (Anthony Portugal Robles), ingeniero de software y arquitecto frontend de Perú. Arquitecturas desacopladas (Clean Architecture, SOLID), gobernanza de Design Systems (DTCG, WCAG AA), CI/CD, Linux e ingeniería con agentes de IA. Creador de Sanctuary.',
+      'Anthony Portugal (Anthony Portugal Robles), ingeniero de software y arquitecto frontend de Perú. Arquitecturas desacopladas (Clean Architecture, SOLID), gobernanza de Design Systems (DTCG, WCAG AA), CI/CD, Linux e ingeniería con agentes de IA. Creador de Sanctuary y APsemble.',
     jobTitle: 'Ingeniero de Software y Arquitecto Frontend',
     imageAlt:
       'Anthony Portugal, ingeniero de software y arquitecto frontend, mirando por la ventana de una cafetería',
@@ -205,19 +233,37 @@ const es: UiStrings = {
     toggle: 'Abrir o cerrar el menú',
   },
   hero: {
-    inscription: 'Ingeniero de software · Arquitecto frontend',
+    inscription: 'Arquitecto frontend · Tech lead · Design systems',
     first: 'Anthony',
     last: 'Portugal',
     statement: 'Diseño sistemas sobre los que los equipos pueden construir.',
     ledeBefore:
-      'Ingeniero de software y arquitecto frontend de Perú con más de 7 años en frontend, backend e infraestructura. Lidero equipos técnicos, diseño arquitecturas desacopladas con Clean Architecture y SOLID, gobierno design systems e integro agentes de IA con rigor de ingeniería. Creador de',
-    ledeAfter: ', un design system de piedra, vidrio y luz.',
+      'Ayudo a equipos y empresas a construir design systems, arquitecturas frontend resilientes y productos multiplataforma. Creador de',
+    ledeBetween: 'y fundador de',
+    ledeAfter: '.',
     ctaWork: 'Ver trabajo seleccionado',
     ctaContact: 'Hablemos',
     facts: [
       { value: '7+ años', label: 'en software en producción' },
       { value: 'Tech lead', label: '2024 – 2026 · equipo multiplataforma' },
       { value: '1 base de código', label: '→ Android, iOS, Windows, Linux, macOS' },
+    ],
+    pillars: [
+      {
+        title: 'Design Systems y Tokens',
+        description:
+          'Tokens DTCG multinivel, gobernanza Figma-a-código, Web Components en Lit y validación WCAG AA.',
+      },
+      {
+        title: 'Frontend y Multiplataforma',
+        description:
+          'Apps web, móviles y de escritorio en TypeScript, Vue, React, Astro, Flutter y Tauri.',
+      },
+      {
+        title: 'Liderazgo Técnico e IA',
+        description:
+          'Clean Architecture, entrega CI/CD con SemVer y flujos de ingeniería con agentes bajo control humano.',
+      },
     ],
     portraitAlt: 'Anthony Portugal junto a la ventana de una cafetería, mirando la calle',
     availability: 'Abierto a nuevos proyectos',
@@ -229,10 +275,20 @@ const es: UiStrings = {
     titleAfter: ', llevados a producción.',
     featuredEyebrow: 'Destacado · Open source',
     sanctuaryDescription:
-      'Un design system open source de piedra, vidrio y luz: tokens DTCG 2025.10 con cuatro flavors y doce pigmentos, todos verificados con contraste WCAG AA. Incluye una librería de Web Components en Lit y ports para herramientas de escritorio (foot, MangoWM, Waybar). Este sitio está construido con él.',
-    sanctuaryTags: ['DTCG 2025.10', 'OKLCH', 'Lit Web Components', 'Ports'],
+      'Un design system open source de piedra, vidrio y luz: tokens OKLCH y DTCG 2025.10 con cuatro flavors, doce pigmentos y tres vidriados, junto a Web Components en Lit 3 y ports de escritorio (foot, MangoWM, Waybar)—todos verificados con contraste WCAG AA. Este sitio funciona con él.',
+    sanctuaryTags: ['DTCG 2025.10', 'OKLCH', 'Lit 3 Web Components', 'WCAG AA', 'Ports'],
     sanctuaryRepo: 'Ver en GitHub',
     sanctuaryPlayground: 'Abrir playground',
+    sanctuaryDocs: 'Leer documentación',
+    apsemble: {
+      eyebrow: 'Estudio independiente · Software modular',
+      title: 'APsemble',
+      description:
+        'Mi estudio independiente enfocado en construir sistemas modulares para negocios reales—como StockHub (ventas e inventario)—sobre tokens de Sanctuary, límites de dominio claros y contratos tipados.',
+      tags: ['Sanctuary Tokens', 'Clean Architecture', 'StockHub', 'Contratos Tipados'],
+      visitSite: 'Visitar apsemble.com',
+      viewGithub: 'GitHub',
+    },
     rose: {
       label: 'Los doce pigmentos de Sanctuary dispuestos como un rosetón',
       petalLabel: 'Iluminar la página a través del vidrio {pigment}',
@@ -375,6 +431,8 @@ export const links = {
   github: 'https://github.com/anthonyportugal',
   linkedin: 'https://www.linkedin.com/in/bruceeanthonyportugalrobles/',
   sanctuaryRepo: 'https://github.com/sanctuary-ds',
+  sanctuaryDocs: 'https://sanctuary-ds.github.io/docs/philosophy',
   sanctuaryPlayground: 'https://sanctuary-ds.github.io/playground/',
   apsemble: 'https://apsemble.com',
+  apsembleGithub: 'https://github.com/apsemble',
 } as const;
