@@ -15,9 +15,13 @@ interface Props {
   description?: string;
   image?: string;
   lang?: Lang;
+  alternatePath?: {
+    en: string;
+    es: string;
+  };
 }
 
-const { lang = 'en' } = Astro.props;
+const { lang = 'en', alternatePath = { en: '/', es: '/es/' } } = Astro.props;
 const meta = useUi(lang).meta;
 // The size and description below belong to the default card; a page that passes
 // its own image publishes only the image, never another picture's metadata.
@@ -32,25 +36,40 @@ const themeColor = {
 };
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const enAlternateURL = new URL(alternatePath.en, Astro.site);
+const esAlternateURL = new URL(alternatePath.es, Astro.site);
 const socialImageURL = new URL(image, Astro.site);
 ---
 
 <!doctype html>
-<html lang={lang} data-san-flavor="compline" data-san-accent="cobalt">
+<html lang={lang} data-san-flavor="compline" data-san-accent="cobalt" data-san-glazing="pot-metal">
   <head>
     <!-- Lauds is the only light flavor: follow the visitor's system preference
-         before the first paint, so the page never flashes in the wrong light.
-         Nothing is stored; the rose window in Work can relight the page for the visit. -->
+         before the first paint unless they already relit the page during this tab visit. -->
     <script is:inline>
       (function () {
         const light = window.matchMedia('(prefers-color-scheme: light)');
         const root = document.documentElement;
-        const apply = () => (root.dataset.sanFlavor = light.matches ? 'lauds' : 'compline');
-        apply();
-        // RoseWindow.astro sets data-relit once the visitor relights the page;
-        // from then on their choice wins over later system changes.
+        const applySystem = () => (root.dataset.sanFlavor = light.matches ? 'lauds' : 'compline');
+
+        try {
+          const saved = sessionStorage.getItem('sanctuary-visit-theme');
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (parsed.flavor) root.dataset.sanFlavor = parsed.flavor;
+            if (parsed.accent) root.dataset.sanAccent = parsed.accent;
+            if (parsed.glazing) root.dataset.sanGlazing = parsed.glazing;
+            root.setAttribute('data-relit', '');
+          } else {
+            applySystem();
+          }
+        } catch {
+          applySystem();
+        }
+
+        // Once the visitor relights the page, their choice wins over later system changes.
         light.addEventListener('change', () => {
-          if (!root.hasAttribute('data-relit')) apply();
+          if (!root.hasAttribute('data-relit')) applySystem();
         });
       })();
     </script>
@@ -60,17 +79,20 @@ const socialImageURL = new URL(image, Astro.site);
         try {
           const savedLang = localStorage.getItem('preferred-locale');
           const path = window.location.pathname;
-          const isEsPath = path.startsWith('/es') || path === '/es';
+          const isEsPath = path === '/es' || path.startsWith('/es/');
 
           if (!savedLang) {
             const browserLang = (navigator.language || '').toLowerCase();
             if (browserLang.startsWith('es') && !isEsPath) {
-              window.location.replace('/es' + window.location.search + window.location.hash);
+              const target = '/es' + (path === '/' ? '/' : path);
+              window.location.replace(target + window.location.search + window.location.hash);
             }
           } else if (savedLang === 'es' && !isEsPath) {
-            window.location.replace('/es' + window.location.search + window.location.hash);
+            const target = '/es' + (path === '/' ? '/' : path);
+            window.location.replace(target + window.location.search + window.location.hash);
           } else if (savedLang === 'en' && isEsPath) {
-            window.location.replace('/' + window.location.search + window.location.hash);
+            const target = path.replace(/^\/es(?=\/|$)/, '') || '/';
+            window.location.replace(target + window.location.search + window.location.hash);
           }
         } catch {
           // Ignore localStorage access restrictions in strict environments
@@ -90,9 +112,9 @@ const socialImageURL = new URL(image, Astro.site);
     <link rel="sitemap" href="/sitemap-index.xml" />
 
     <!-- Multilingual SEO Alternates (hreflang) -->
-    <link rel="alternate" hreflang="en" href="https://anthonyportugal.github.io/" />
-    <link rel="alternate" hreflang="es" href="https://anthonyportugal.github.io/es/" />
-    <link rel="alternate" hreflang="x-default" href="https://anthonyportugal.github.io/" />
+    <link rel="alternate" hreflang="en" href={enAlternateURL} />
+    <link rel="alternate" hreflang="es" href={esAlternateURL} />
+    <link rel="alternate" hreflang="x-default" href={enAlternateURL} />
 
     <!-- Primary Meta Tags -->
     <title>{title}</title>
@@ -101,7 +123,7 @@ const socialImageURL = new URL(image, Astro.site);
     <meta name="author" content="Anthony Portugal (Anthony Portugal Robles)" />
     <meta
       name="keywords"
-      content="Anthony Portugal, Anthony Portugal Robles, Brucee Anthony Portugal Robles, Software Engineer, Frontend Architect, Design Systems, Design Tokens, Sanctuary, Peru"
+      content="Anthony Portugal, Anthony Portugal Robles, Brucee Anthony Portugal Robles, Software Engineer, Frontend Architect, Design Systems, Design Tokens, Sanctuary, APsemble, Peru"
     />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content={themeColor.dark} />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content={themeColor.light} />
@@ -142,7 +164,7 @@ const socialImageURL = new URL(image, Astro.site);
     <div class="ambient" aria-hidden="true"></div>
 
     <!-- Header Navigation -->
-    <Header lang={lang} />
+    <Header lang={lang} alternatePath={alternatePath} />
 
     <!-- Main page content -->
     <main>
