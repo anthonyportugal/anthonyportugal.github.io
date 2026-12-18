@@ -91,7 +91,7 @@ const en = {
     titleAfter: 'last.',
     bio: [
       'I am a software engineer and frontend architect based in Peru with 7+ years across frontend, backend and infrastructure. I have built services in Go, Node and Laravel, interfaces in TypeScript, Vue, React, Svelte, Lit and Flutter, and led a product team through a multiplatform migration.',
-      'What I enjoy most is the layer between design and code: Design Systems governance (DTCG, WCAG AA), component libraries, decoupled architectures (Clean Architecture, SOLID) and CI/CD automation. Outside of work I build Sanctuary and keep my Linux workstation reproducible.',
+      'What I enjoy most is the layer between design and code: Design Systems governance (DTCG, WCAG AA), component libraries, decoupled architectures (Clean Architecture, SOLID) and CI/CD automation. Outside of work I build Sanctuary, run APsemble (modular software systems) and keep my Linux workstation reproducible.',
     ],
     principlesTitle: 'Principles',
     principles: [
@@ -155,7 +155,7 @@ const en = {
       { group: 'Data & APIs', items: 'REST, GraphQL, PostgreSQL, MySQL, SQLite' },
       {
         group: 'AI tooling',
-        items: 'Claude Code, Antigravity CLI, herdr, gentle-ai, Engram, MCP servers',
+        items: 'Claude Code, Antigravity, gentle-shell (Pi), CodeGraph, Context7, Engram, MCP',
       },
     ],
     languagesTitle: 'Languages',
@@ -267,7 +267,7 @@ const es: UiStrings = {
     titleAfter: 'perduran.',
     bio: [
       'Soy ingeniero de software y arquitecto frontend en Perú, con más de 7 años en frontend, backend e infraestructura. He trabajado desde servicios en Go, Node y Laravel hasta interfaces en TypeScript, Vue, React, Svelte, Lit y Flutter, y he liderado un equipo de producto durante una migración multiplataforma.',
-      'Lo que más disfruto es la capa entre el diseño y el código: gobernanza de Design Systems (DTCG, WCAG AA), librerías de componentes, arquitecturas desacopladas (Clean Architecture, SOLID) y automatización de CI/CD. Fuera del trabajo construyo Sanctuary y mantengo reproducible mi estación de trabajo Linux.',
+      'Lo que más disfruto es la capa entre el diseño y el código: gobernanza de Design Systems (DTCG, WCAG AA), librerías de componentes, arquitecturas desacopladas (Clean Architecture, SOLID) y automatización de CI/CD. Fuera del trabajo construyo Sanctuary, impulso APsemble (sistemas modulares) y mantengo reproducible mi estación de trabajo Linux.',
     ],
     principlesTitle: 'Principios',
     principles: [
@@ -331,7 +331,7 @@ const es: UiStrings = {
       { group: 'Datos y APIs', items: 'REST, GraphQL, PostgreSQL, MySQL, SQLite' },
       {
         group: 'Herramientas de IA',
-        items: 'Claude Code, Antigravity CLI, herdr, gentle-ai, Engram, servidores MCP',
+        items: 'Claude Code, Antigravity, gentle-shell (Pi), CodeGraph, Context7, Engram, MCP',
       },
     ],
     languagesTitle: 'Idiomas',
@@ -376,4 +376,5 @@ export const links = {
   linkedin: 'https://www.linkedin.com/in/bruceeanthonyportugalrobles/',
   sanctuaryRepo: 'https://github.com/sanctuary-ds',
   sanctuaryPlayground: 'https://sanctuary-ds.github.io/playground/',
+  apsemble: 'https://apsemble.com',
 } as const;
