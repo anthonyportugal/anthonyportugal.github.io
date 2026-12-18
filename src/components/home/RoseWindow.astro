@@ -1,7 +1,9 @@
 ---
 import {
   flavors as paletteFlavors,
+  glazings as paletteGlazings,
   pigments as palettePigments,
+  type GlazingId,
   type PigmentId,
 } from '@sanctuary-ds/tokens/palette';
 import type { UiStrings } from '../../i18n/ui';
@@ -21,6 +23,13 @@ const flavors = Object.entries(paletteFlavors).map(([id, flavor]) => ({
   name: flavor.name,
   surface: flavor.colors.surface.hex,
 }));
+const glazings = (
+  Object.entries(paletteGlazings) as [GlazingId, (typeof paletteGlazings)[GlazingId]][]
+).map(([id, glazing]) => ({
+  id,
+  name: glazing.name,
+  note: glazing.note,
+}));
 const pigmentName = (id: string) => id.charAt(0).toUpperCase() + id.slice(1);
 
 // 200 × 200 viewBox centered on 0,0; angles start at the top.
@@ -31,21 +40,16 @@ const polar = (r: number, deg: number) => {
 const at = (r: number, deg: number) => polar(r, deg).join(' ');
 
 const step = 360 / pigments.length;
-// From the outside in: the stone frame, the lead ring the glass is set in, the gilt
-// roundels between the petal tips and the lead, then the petals around the oculus.
 const FRAME = 99;
 const LEAD = 95;
-// The sun sits half a unit inside the lead ring, as on the official rose.
 const SUN = 94.5;
 const ROUNDEL_RING = 89;
 const TIP = 80;
 const SHOULDER = 64;
 const INNER = 34;
 const OCULUS = 28;
-// The tracery lancets fill each V between two petal tips and reach the lead ring.
 const TRACERY = { half: 4.6, inner: 73, shoulder: 85, tip: LEAD };
 
-// A lancet: straight sides from an inner arc, then two arcs meeting in a point.
 const lancet = (center: number, half: number, inner: number, shoulder: number, tip: number) => {
   const left = center - half;
   const right = center + half;
@@ -60,14 +64,11 @@ const lancet = (center: number, half: number, inner: number, shoulder: number, t
   ].join(' ');
 };
 
-// Tracery: a small lancet in each V between two petal tips, pointing at the frame,
-// so the border repeats the petals' shape. `i` staggers each shimmer.
 const tracery = pigments.map((_, i) => ({
   d: lancet(i * step + step / 2, TRACERY.half, TRACERY.inner, TRACERY.shoulder, TRACERY.tip),
   fill: i % 2 ? 'window-b' : 'window-c',
   i,
 }));
-// Gilt roundels crown the tip of each petal.
 const roundels = pigments.map((_, i) => polar(ROUNDEL_RING, i * step));
 
 const petals = (
@@ -145,81 +146,80 @@ const petals = (
     <circle r={SUN} class="sun" fill="url(#rose-sun)" />
   </svg>
   <figcaption class="caption">
+    <div class="glazings" role="group" aria-label={t.glazingLabel}>
+      {glazings.map((glazing) => (
+        <button
+          type="button"
+          class="glazing-pill"
+          data-glazing={glazing.id}
+          data-name={glazing.name}
+          title={glazing.note}
+          aria-pressed="false"
+        >
+          {glazing.name}
+        </button>
+      ))}
+    </div>
     <span class="hint">{t.hint}</span>
     <span class="status" aria-live="polite"></span>
   </figcaption>
 </figure>
 
 <script>
-  import { durationMs } from '../../lib/duration';
-
-  // Relights the whole page for this visit only: nothing is stored, a reload
-  // returns to the flavor that follows the visitor's system preference.
-  const root = document.documentElement;
-
-  // Tells the inline script in BaseLayout.astro to stop following the system
-  // preference: once the visitor relights the page, their choice wins.
-  const RELIT = 'data-relit';
-
-  // The relight lasts one procession, read from the token so the two never drift.
-  // The fallback mirrors the token's value in @sanctuary-ds/tokens (900ms).
-  const PROCESSION_FALLBACK_MS = 900;
-  const processionMs = () =>
-    durationMs(
-      getComputedStyle(root).getPropertyValue('--san-duration-procession'),
-      PROCESSION_FALLBACK_MS
-    );
-
-  let shifting: number | undefined;
-  function shift(change: () => void) {
-    window.clearTimeout(shifting);
-    root.classList.add('is-shifting');
-    change();
-    shifting = window.setTimeout(() => root.classList.remove('is-shifting'), processionMs());
-  }
-
-  // SVG shapes act as buttons, so they answer Enter and Space like one.
-  function onActivate(element: Element, action: () => void) {
-    element.addEventListener('click', action);
-    element.addEventListener('keydown', (event) => {
-      const key = (event as KeyboardEvent).key;
-      if (key === 'Enter' || key === ' ') {
-        event.preventDefault();
-        action();
-      }
-    });
-  }
+  import { RELIT_ATTR, onActivate, shiftSanctuaryLight } from '../../lib/sanctuary';
 
   type Flavor = { id: string; name: string; surface: string };
 
+  const root = document.documentElement;
+
   for (const rose of document.querySelectorAll<HTMLElement>('.rose-window')) {
     const petals = [...rose.querySelectorAll<SVGPathElement>('.petal')];
+    const glazingBtns = [...rose.querySelectorAll<HTMLButtonElement>('.glazing-pill')];
     const hub = rose.querySelector<SVGGElement>('.hub');
     const status = rose.querySelector<HTMLElement>('.status');
     const flavors: Flavor[] = JSON.parse(hub?.dataset.flavors ?? '[]');
     const themeColors = document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]');
 
-    // Reflects whatever lit the page: a petal, the hub or the system preference.
     const render = () => {
       const accent = root.dataset.sanAccent ?? '';
+      const glazing = root.dataset.sanGlazing ?? 'pot-metal';
       const flavor = flavors.find((item) => item.id === root.dataset.sanFlavor);
       let accentName = '';
+      let glazingName = '';
+
       for (const petal of petals) {
         const active = petal.dataset.pigment === accent;
         petal.setAttribute('aria-pressed', String(active));
         if (active) accentName = petal.dataset.name ?? '';
       }
-      if (status) status.textContent = [accentName, flavor?.name].filter(Boolean).join(' · ');
-      // Once relit, the browser chrome follows the visible stone, not the system.
-      if (flavor && root.hasAttribute(RELIT)) {
+
+      for (const btn of glazingBtns) {
+        const active = btn.dataset.glazing === glazing;
+        btn.setAttribute('aria-pressed', String(active));
+        if (active) glazingName = btn.dataset.name ?? '';
+      }
+
+      if (status) {
+        status.textContent = [accentName, flavor?.name, glazingName].filter(Boolean).join(' · ');
+      }
+      if (flavor && root.hasAttribute(RELIT_ATTR)) {
         for (const meta of themeColors) meta.content = flavor.surface;
       }
     };
 
     for (const petal of petals) {
       onActivate(petal, () => {
-        root.setAttribute(RELIT, '');
-        shift(() => (root.dataset.sanAccent = petal.dataset.pigment));
+        shiftSanctuaryLight((el) => {
+          el.dataset.sanAccent = petal.dataset.pigment;
+        });
+      });
+    }
+
+    for (const btn of glazingBtns) {
+      btn.addEventListener('click', () => {
+        shiftSanctuaryLight((el) => {
+          el.dataset.sanGlazing = btn.dataset.glazing;
+        });
       });
     }
 
@@ -228,14 +228,15 @@ const petals = (
         const index = flavors.findIndex((item) => item.id === root.dataset.sanFlavor);
         const next = flavors[(index + 1) % flavors.length];
         if (!next) return;
-        root.setAttribute(RELIT, '');
-        shift(() => (root.dataset.sanFlavor = next.id));
+        shiftSanctuaryLight((el) => {
+          el.dataset.sanFlavor = next.id;
+        });
       });
     }
 
     new MutationObserver(render).observe(root, {
       attributes: true,
-      attributeFilter: ['data-san-flavor', 'data-san-accent'],
+      attributeFilter: ['data-san-flavor', 'data-san-accent', 'data-san-glazing'],
     });
     render();
   }
@@ -369,8 +370,43 @@ const petals = (
   .caption {
     display: grid;
     justify-items: center;
-    gap: var(--san-space-1);
+    gap: var(--san-space-3);
     text-align: center;
+  }
+
+  .glazings {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--san-space-1);
+    padding: var(--san-space-1);
+    border: var(--san-border-width-sm) solid var(--san-border);
+    border-radius: var(--san-radius-full);
+    background: var(--san-surface-sunken);
+  }
+
+  .glazing-pill {
+    padding: var(--san-space-1) var(--san-space-3);
+    border: var(--san-border-width-sm) solid transparent;
+    border-radius: var(--san-radius-full);
+    background: transparent;
+    color: var(--san-text-muted);
+    font: var(--san-type-code-sm);
+    cursor: pointer;
+    transition:
+      background-color var(--san-duration-fast) var(--san-ease-standard),
+      border-color var(--san-duration-fast) var(--san-ease-standard),
+      color var(--san-duration-fast) var(--san-ease-standard);
+
+    &:hover {
+      color: var(--san-text);
+    }
+
+    &[aria-pressed='true'] {
+      border-color: var(--san-glaze-border);
+      background: var(--san-glaze-sheen), var(--san-glaze-bg);
+      color: var(--san-glaze-fg);
+    }
   }
 
   .hint {

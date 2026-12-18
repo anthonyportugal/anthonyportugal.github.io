@@ -23,13 +23,50 @@ const t = useUi(lang).contact;
       <Button href={links.linkedin} target="_blank" size="lg">
         {t.linkedin} ↗
       </Button>
-      <Button href={links.github} target="_blank" size="lg" variant="secondary">
+      <Button
+        type="button"
+        size="lg"
+        variant="secondary"
+        data-copy-email={links.email}
+        data-default-label={t.copyEmail}
+        data-copied-label={t.copiedEmail}
+      >
+        {t.copyEmail}
+      </Button>
+      <Button href={links.github} target="_blank" size="lg" variant="outline">
         {t.github}
       </Button>
     </div>
+    <p class="copy-status" aria-live="polite"></p>
     <p class="location">{t.location}</p>
   </div>
 </Section>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy-email]')) {
+    const email = button.dataset.copyEmail;
+    const defaultLabel = button.dataset.defaultLabel ?? '';
+    const copiedLabel = button.dataset.copiedLabel ?? '';
+    const status = button.closest('.panel')?.querySelector<HTMLElement>('.copy-status');
+    let resetTimer: number | undefined;
+
+    button.addEventListener('click', async () => {
+      if (!email) return;
+      try {
+        await navigator.clipboard.writeText(email);
+        button.textContent = copiedLabel;
+        if (status) status.textContent = `${copiedLabel} (${email})`;
+        window.clearTimeout(resetTimer);
+        resetTimer = window.setTimeout(() => {
+          button.textContent = defaultLabel;
+          if (status) status.textContent = '';
+        }, 2200);
+      } catch {
+        window.location.href = `mailto:${email}`;
+      }
+    });
+  }
+</script>
 
 <style>
   /* The closing pane: the only place where light fills the stone. */
@@ -90,8 +127,15 @@ const t = useUi(lang).contact;
     margin-top: var(--san-space-8);
   }
 
+  .copy-status {
+    min-height: 1.25em;
+    margin: var(--san-space-3) 0 0;
+    color: var(--san-accent-text);
+    font: var(--san-type-code-sm);
+  }
+
   .location {
-    margin: var(--san-space-8) 0 0;
+    margin: var(--san-space-5) 0 0;
     color: var(--san-text-subtle);
     font: var(--san-type-code-sm);
   }
