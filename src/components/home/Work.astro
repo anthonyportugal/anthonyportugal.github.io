@@ -38,12 +38,38 @@ const projects = (await getLocalized('projects', lang)).sort((a, b) => a.data.or
         <Button href={links.sanctuaryPlayground} target="_blank">
           {t.sanctuaryPlayground} ↗
         </Button>
-        <Button href={links.sanctuaryRepo} target="_blank" variant="secondary">
+        <Button href={links.sanctuaryDocs} target="_blank" variant="secondary">
+          {t.sanctuaryDocs}
+        </Button>
+        <Button href={links.sanctuaryRepo} target="_blank" variant="outline">
           {t.sanctuaryRepo}
         </Button>
       </div>
     </div>
     <RoseWindow t={t.rose} />
+  </article>
+
+  <article class="studio" id="apsemble" data-reveal>
+    <div class="studio-copy">
+      <span class="kicker">{t.apsemble.eyebrow}</span>
+      <h3 class="studio-title">{t.apsemble.title}</h3>
+      <p class="studio-text">{t.apsemble.description}</p>
+    </div>
+    <div class="studio-meta">
+      <ul class="chips studio-chips">
+        {t.apsemble.tags.map((tag) => (
+          <li>{tag}</li>
+        ))}
+      </ul>
+      <div class="actions studio-actions">
+        <Button href={links.apsemble} target="_blank" size="sm">
+          {t.apsemble.visitSite} ↗
+        </Button>
+        <Button href={links.apsembleGithub} target="_blank" size="sm" variant="secondary">
+          {t.apsemble.viewGithub}
+        </Button>
+      </div>
+    </div>
   </article>
 
   <ul class="cases">
@@ -119,6 +145,47 @@ const projects = (await getLocalized('projects', lang)).sort((a, b) => a.data.or
     flex-wrap: wrap;
     gap: var(--san-space-3);
     margin-top: var(--san-space-8);
+  }
+
+  /* Independent studio pane complementing Sanctuary. */
+  .studio {
+    display: grid;
+    gap: var(--san-space-6);
+    align-items: center;
+    margin-top: var(--san-space-6);
+    padding: var(--san-space-8) var(--san-space-6);
+    border: var(--san-border-width-sm) solid
+      color-mix(in oklch, var(--san-accent) 40%, var(--san-border));
+    border-radius: var(--san-radius-xl);
+    background:
+      radial-gradient(
+        70% 130% at 100% 0%,
+        color-mix(in oklch, var(--san-accent) 10%, transparent),
+        transparent 65%
+      ),
+      var(--san-surface-raised-1);
+    scroll-margin-top: 5rem;
+  }
+
+  .studio-title {
+    margin: var(--san-space-2) 0 0;
+    font: var(--san-type-headline-lg);
+    letter-spacing: var(--san-type-headline-lg-tracking);
+  }
+
+  .studio-text {
+    max-width: 42rem;
+    margin: var(--san-space-2) 0 0;
+    color: var(--san-text-muted);
+    font: var(--san-type-body-md);
+  }
+
+  .studio-chips {
+    margin-top: 0;
+  }
+
+  .studio-actions {
+    margin-top: var(--san-space-5);
   }
 
   /* Case studies as panes, each with a glass edge. */
@@ -198,7 +265,8 @@ const projects = (await getLocalized('projects', lang)).sort((a, b) => a.data.or
   }
 
   @media (min-width: 768px) {
-    .feature {
+    .feature,
+    .studio {
       padding: var(--san-space-10);
     }
 
@@ -221,6 +289,10 @@ const projects = (await getLocalized('projects', lang)).sort((a, b) => a.data.or
   @media (min-width: 960px) {
     .feature {
       grid-template-columns: 1fr 1fr;
+    }
+
+    .studio {
+      grid-template-columns: 1.25fr 1fr;
     }
   }
 </style>

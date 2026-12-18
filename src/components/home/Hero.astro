@@ -21,53 +21,65 @@ const t = useUi(lang).hero;
   </div>
   <div class="floor" aria-hidden="true"></div>
 
-  <Container class="hero-grid">
-    <div class="copy">
-      <span class="inscription">{t.inscription}</span>
-      <h1 class="name" id="hero-name">
-        {t.first}
-        <em>{t.last}</em>
-      </h1>
-      <p class="statement">{t.statement}</p>
-      <p class="lede">
-        {t.ledeBefore} <a href="#work">Sanctuary</a>
-        {t.ledeAfter}
-      </p>
-      <div class="actions">
-        <Button href="#work" size="lg">
-          {t.ctaWork} →
-        </Button>
-        <Button href="#contact" size="lg" variant="secondary">
-          {t.ctaContact}
-        </Button>
+  <Container>
+    <div class="hero-grid">
+      <div class="copy">
+        <span class="inscription">{t.inscription}</span>
+        <h1 class="name" id="hero-name">
+          {t.first}
+          <em>{t.last}</em>
+        </h1>
+        <p class="statement">{t.statement}</p>
+        <p class="lede">
+          {t.ledeBefore} <a href="#work">Sanctuary</a> {t.ledeBetween}{' '}
+          <a href="#apsemble">APsemble</a>
+          {t.ledeAfter}
+        </p>
+        <div class="actions">
+          <Button href="#work" size="lg">
+            {t.ctaWork} →
+          </Button>
+          <Button href="#contact" size="lg" variant="secondary">
+            {t.ctaContact}
+          </Button>
+        </div>
+        <dl class="facts">
+          {t.facts.map((fact) => (
+            <div class="fact">
+              <dt>{fact.label}</dt>
+              <dd>{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
-      <dl class="facts">
-        {t.facts.map((fact) => (
-          <div class="fact">
-            <dt>{fact.label}</dt>
-            <dd>{fact.value}</dd>
-          </div>
-        ))}
-      </dl>
+
+      <figure class="portrait">
+        <div class="niche">
+          <Picture
+            src={portrait}
+            alt={t.portraitAlt}
+            formats={['avif', 'webp']}
+            widths={[420, 640, 896]}
+            sizes="(min-width: 960px) 26rem, 90vw"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+        <figcaption class="plaque">
+          <span class="dot" aria-hidden="true"></span>
+          {t.availability}
+        </figcaption>
+      </figure>
     </div>
 
-    <figure class="portrait">
-      <div class="niche">
-        <Picture
-          src={portrait}
-          alt={t.portraitAlt}
-          formats={['avif', 'webp']}
-          widths={[420, 640, 896]}
-          sizes="(min-width: 960px) 26rem, 90vw"
-          loading="eager"
-          fetchpriority="high"
-        />
-      </div>
-      <figcaption class="plaque">
-        <span class="dot" aria-hidden="true"></span>
-        {t.availability}
-      </figcaption>
-    </figure>
+    <ul class="pillars">
+      {t.pillars.map((pillar) => (
+        <li class="pillar">
+          <h2>{pillar.title}</h2>
+          <p>{pillar.description}</p>
+        </li>
+      ))}
+    </ul>
   </Container>
 </section>
 
@@ -76,7 +88,7 @@ const t = useUi(lang).hero;
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    padding-block: var(--san-space-16) var(--san-space-24);
+    padding-block: var(--san-space-16) var(--san-space-20);
   }
 
   /* Light falling through tall windows onto the stone floor. */
@@ -144,7 +156,7 @@ const t = useUi(lang).hero;
     );
   }
 
-  .hero :global(.hero-grid) {
+  .hero-grid {
     display: grid;
     gap: var(--san-space-16);
     align-items: center;
@@ -333,12 +345,55 @@ const t = useUi(lang).hero;
     box-shadow: 0 0 10px var(--san-success);
   }
 
-  @media (min-width: 960px) {
-    .hero {
-      padding-block: var(--san-space-20) var(--san-space-24);
+  /* Compact 3-pillar summary anchored cleanly at the base of the hero. */
+  .pillars {
+    display: grid;
+    gap: var(--san-space-4);
+    margin: var(--san-space-16) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pillar {
+    position: relative;
+    padding: var(--san-space-5) var(--san-space-6);
+    border: var(--san-border-width-sm) solid var(--san-border);
+    border-radius: var(--san-radius-lg);
+    background: color-mix(in oklch, var(--san-surface-raised-1) 82%, transparent);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0 var(--san-space-6) auto;
+      height: 2px;
+      background: linear-gradient(90deg, var(--san-accent), transparent);
     }
 
-    .hero :global(.hero-grid) {
+    & h2 {
+      margin: 0;
+      font: var(--san-type-title-md);
+      color: var(--san-text);
+    }
+
+    & p {
+      margin: var(--san-space-2) 0 0;
+      color: var(--san-text-muted);
+      font: var(--san-type-body-sm);
+    }
+  }
+
+  @media (min-width: 768px) {
+    .pillars {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (min-width: 960px) {
+    .hero {
+      padding-block: var(--san-space-20) var(--san-space-20);
+    }
+
+    .hero-grid {
       grid-template-columns: 1.35fr 1fr;
     }
   }
