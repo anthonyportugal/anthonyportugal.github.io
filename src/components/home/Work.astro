@@ -68,7 +68,7 @@ const projects = (await getLocalized('projects', lang)).sort((a, b) => a.data.or
 
 <style>
   .kicker {
-    color: var(--san-accent-ink);
+    color: var(--san-accent-text);
     font: var(--san-type-label-md);
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -80,7 +80,7 @@ const projects = (await getLocalized('projects', lang)).sort((a, b) => a.data.or
     gap: var(--san-space-10);
     align-items: center;
     padding: var(--san-space-10) var(--san-space-6);
-    border: var(--san-border-width-hairline) solid var(--san-lead);
+    border: var(--san-border-width-sm) solid var(--san-border);
     border-radius: var(--san-radius-xl);
     background: var(--san-surface-raised-1);
     box-shadow: var(--san-elevation-2);
@@ -107,7 +107,7 @@ const projects = (await getLocalized('projects', lang)).sort((a, b) => a.data.or
 
     & li {
       padding: var(--san-space-1) var(--san-space-3);
-      border: var(--san-border-width-hairline) solid var(--san-lead);
+      border: var(--san-border-width-sm) solid var(--san-border);
       border-radius: var(--san-radius-full);
       color: var(--san-text-muted);
       font: var(--san-type-code-sm);
@@ -136,7 +136,7 @@ const projects = (await getLocalized('projects', lang)).sort((a, b) => a.data.or
     flex-direction: column;
     gap: var(--san-space-4);
     padding: var(--san-space-8);
-    border: var(--san-border-width-hairline) solid var(--san-lead);
+    border: var(--san-border-width-sm) solid var(--san-border);
     border-radius: var(--san-radius-lg);
     background: var(--san-surface-raised-1);
     transition:
@@ -183,10 +183,10 @@ const projects = (await getLocalized('projects', lang)).sort((a, b) => a.data.or
   .metric {
     margin: auto 0 0;
     padding-top: var(--san-space-4);
-    border-top: var(--san-border-width-hairline) solid var(--san-lead-soft);
+    border-top: var(--san-border-width-sm) solid var(--san-border-subtle);
 
     & strong {
-      color: var(--san-accent-ink);
+      color: var(--san-accent-text);
       font: var(--san-type-headline-lg);
     }
 

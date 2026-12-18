@@ -154,7 +154,7 @@ const t = useUi(lang).hero;
     display: inline-flex;
     align-items: center;
     gap: var(--san-space-3);
-    color: var(--san-accent-ink);
+    color: var(--san-accent-text);
     font: var(--san-type-inscription);
     font-size: 0.8rem;
     letter-spacing: 0.24em;
@@ -189,7 +189,7 @@ const t = useUi(lang).hero;
   /* At dawn the window's pane tone is pale; start the glass from ink so the first
      letters keep their contrast against light stone. */
   :global([data-san-flavor='lauds']) .name em {
-    background: linear-gradient(100deg, var(--san-accent-ink), var(--san-accent));
+    background: linear-gradient(100deg, var(--san-accent-text), var(--san-accent));
     background-clip: text;
   }
 
@@ -205,7 +205,7 @@ const t = useUi(lang).hero;
     font: var(--san-type-body-lg);
 
     & a {
-      color: var(--san-accent-ink);
+      color: var(--san-accent-text);
       text-decoration-color: color-mix(in oklch, var(--san-accent) 50%, transparent);
       text-underline-offset: 0.2em;
     }
@@ -224,7 +224,7 @@ const t = useUi(lang).hero;
     gap: var(--san-space-8);
     margin: var(--san-space-12) 0 0;
     padding-top: var(--san-space-6);
-    border-top: var(--san-border-width-hairline) solid var(--san-lead-soft);
+    border-top: var(--san-border-width-sm) solid var(--san-border-subtle);
   }
 
   /* The value reads first; the label stays first in the markup for screen readers. */
@@ -315,7 +315,7 @@ const t = useUi(lang).hero;
     align-items: center;
     gap: var(--san-space-2);
     padding: var(--san-space-2) var(--san-space-4);
-    border: var(--san-border-width-hairline) solid var(--san-lead);
+    border: var(--san-border-width-sm) solid var(--san-border);
     border-radius: var(--san-radius-full);
     background: var(--san-surface-raised-3);
     box-shadow: var(--san-elevation-3);

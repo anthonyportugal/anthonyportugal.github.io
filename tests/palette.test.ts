@@ -1,5 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 import { flavors, pigments } from '@sanctuary-ds/tokens/palette';
 
 // The layout and the rose window read these parts of the palette. A new release
@@ -18,7 +20,7 @@ test('every flavor has a name and a surface color for the rose window', () => {
   }
 });
 
-test('every pigment has the shades the rose window paints its glass with', () => {
+test('every pigment exposes the tones the rose window paints its glass with', () => {
   const entries = Object.entries(pigments);
   assert.ok(entries.length > 0, 'the palette has no pigments');
 
@@ -32,3 +34,36 @@ test('every pigment has the shades the rose window paints its glass with', () =>
     }
   }
 });
+
+test('the stylesheet declares the semantic tokens the site styles read', async () => {
+  const css = await readFile(
+    fileURLToPath(import.meta.resolve('@sanctuary-ds/tokens/css')),
+    'utf8'
+  );
+  const declared = customProperties(css);
+  for (const name of [
+    '--san-surface',
+    '--san-text',
+    '--san-accent-text',
+    '--san-border',
+    '--san-border-subtle',
+    '--san-border-came',
+    '--san-border-width-sm',
+    '--san-border-width-md',
+    '--san-space-0-5',
+    '--san-state-layer-hover',
+    '--san-duration-procession',
+  ]) {
+    assert.ok(declared.has(name), `${name} is not declared in @sanctuary-ds/tokens/css`);
+  }
+});
+
+// Every custom property declared in the stylesheet (comments stripped).
+function customProperties(css: string): Set<string> {
+  const code = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  const names = new Set<string>();
+  for (const [, name = ''] of code.matchAll(/(--[\w-]+)\s*:/g)) {
+    names.add(name);
+  }
+  return names;
+}

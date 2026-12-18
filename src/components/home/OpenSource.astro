@@ -109,8 +109,8 @@ const repos = (await getLocalized('openSource', lang)).sort((a, b) => a.data.ord
     display: grid;
     gap: var(--san-space-6);
     padding: var(--san-space-6);
-    border: var(--san-border-width-hairline) solid
-      color-mix(in oklch, var(--san-accent) 50%, var(--san-lead));
+    border: var(--san-border-width-sm) solid
+      color-mix(in oklch, var(--san-accent) 50%, var(--san-border));
     border-radius: var(--san-radius-lg);
     background: var(--san-surface-raised-1);
   }
@@ -144,7 +144,7 @@ const repos = (await getLocalized('openSource', lang)).sort((a, b) => a.data.ord
       text-decoration: none;
 
       &:hover {
-        color: var(--san-accent-ink);
+        color: var(--san-accent-text);
       }
     }
   }
@@ -165,7 +165,7 @@ const repos = (await getLocalized('openSource', lang)).sort((a, b) => a.data.ord
     font: var(--san-type-code-sm);
 
     & span {
-      color: var(--san-accent-ink);
+      color: var(--san-accent-text);
     }
   }
 
@@ -181,7 +181,7 @@ const repos = (await getLocalized('openSource', lang)).sort((a, b) => a.data.ord
   }
 
   .source {
-    color: var(--san-accent-ink);
+    color: var(--san-accent-text);
     font: var(--san-type-label-md);
     text-underline-offset: 0.2em;
   }
@@ -213,7 +213,7 @@ const repos = (await getLocalized('openSource', lang)).sort((a, b) => a.data.ord
     flex-direction: column;
     gap: var(--san-space-1);
     padding: var(--san-space-3) var(--san-space-4);
-    border: var(--san-border-width-hairline) solid var(--san-lead);
+    border: var(--san-border-width-sm) solid var(--san-border);
     border-radius: var(--san-radius-md);
     background: var(--san-surface-sunken);
     transition:
@@ -273,7 +273,7 @@ const repos = (await getLocalized('openSource', lang)).sort((a, b) => a.data.ord
     display: inline-flex;
     gap: var(--san-space-2);
     margin: var(--san-space-1) 0 0;
-    color: var(--san-accent-ink);
+    color: var(--san-accent-text);
     font: var(--san-type-label-md);
 
     & a {
@@ -298,7 +298,7 @@ const repos = (await getLocalized('openSource', lang)).sort((a, b) => a.data.ord
     opacity: 1;
 
     & .layer-name a {
-      color: var(--san-accent-ink);
+      color: var(--san-accent-text);
     }
   }
 
