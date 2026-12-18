@@ -27,6 +27,7 @@ const en = {
     about: 'About',
     contact: 'Contact',
     toggle: 'Toggle navigation menu',
+    lightLabel: 'Cycle Sanctuary light hour',
   },
   hero: {
     inscription: 'Frontend architect · Tech lead · Design systems',
@@ -231,6 +232,7 @@ const es: UiStrings = {
     about: 'Sobre mí',
     contact: 'Contacto',
     toggle: 'Abrir o cerrar el menú',
+    lightLabel: 'Cambiar la hora de la luz de Sanctuary',
   },
   hero: {
     inscription: 'Arquitecto frontend · Tech lead · Design systems',

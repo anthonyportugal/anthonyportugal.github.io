@@ -1,22 +1,32 @@
 ---
 import Container from './Container.astro';
 import { homeUrl as homeUrlFor, languages, useUi, type Lang } from '../../i18n/ui';
+import { flavors as paletteFlavors } from '@sanctuary-ds/tokens/palette';
 
 interface Props {
   lang?: Lang;
+  alternatePath?: {
+    en: string;
+    es: string;
+  };
 }
 
-const { lang = 'en' } = Astro.props;
+const { lang = 'en', alternatePath = { en: '/', es: '/es/' } } = Astro.props;
 const t = useUi(lang);
+const homeUrl = homeUrlFor(lang);
 
 const navItems = [
-  { label: t.nav.work, href: '#work' },
-  { label: t.nav.openSource, href: '#open-source' },
-  { label: t.nav.experience, href: '#experience' },
-  { label: t.nav.about, href: '#about' },
+  { label: t.nav.work, href: `${homeUrl}#work` },
+  { label: t.nav.openSource, href: `${homeUrl}#open-source` },
+  { label: t.nav.experience, href: `${homeUrl}#experience` },
+  { label: t.nav.about, href: `${homeUrl}#about` },
 ];
 
-const homeUrl = homeUrlFor(lang);
+const flavors = Object.entries(paletteFlavors).map(([id, flavor]) => ({
+  id,
+  name: flavor.name,
+  surface: flavor.colors.surface.hex,
+}));
 ---
 
 <header class="site-header">
@@ -38,9 +48,21 @@ const homeUrl = homeUrlFor(lang);
       </nav>
 
       <div class="controls">
+        <button
+          type="button"
+          id="header-light-toggle"
+          class="light-toggle"
+          data-flavors={JSON.stringify(flavors)}
+          aria-label={t.nav.lightLabel}
+          title={t.nav.lightLabel}
+        >
+          <span class="light-gem" aria-hidden="true"></span>
+          <span class="light-name">Compline</span>
+        </button>
+
         <div class="lang" role="group" aria-label={t.language.label}>
           <a
-            href={lang === 'en' ? undefined : '/'}
+            href={lang === 'en' ? undefined : alternatePath.en}
             data-lang-choice="en"
             tabindex={lang === 'en' ? -1 : 0}
             class="lang-option"
@@ -54,7 +76,7 @@ const homeUrl = homeUrlFor(lang);
             </span>
           </a>
           <a
-            href={lang === 'es' ? undefined : '/es/'}
+            href={lang === 'es' ? undefined : alternatePath.es}
             data-lang-choice="es"
             tabindex={lang === 'es' ? -1 : 0}
             class="lang-option"
@@ -69,7 +91,7 @@ const homeUrl = homeUrlFor(lang);
           </a>
         </div>
 
-        <a href="#contact" class="cta">
+        <a href={`${homeUrl}#contact`} class="cta">
           <span>{t.nav.contact}</span>
           <svg
             class="arrow"
@@ -127,7 +149,7 @@ const homeUrl = homeUrlFor(lang);
           {item.label}
         </a>
       ))}
-      <a href="#contact" class="cta cta-block">
+      <a href={`${homeUrl}#contact`} class="cta cta-block">
         <span>{t.nav.contact}</span>
         <svg
           class="arrow"
@@ -162,6 +184,7 @@ const homeUrl = homeUrlFor(lang);
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: var(--san-space-3);
     height: 4rem;
   }
 
@@ -219,7 +242,41 @@ const homeUrl = homeUrlFor(lang);
   .controls {
     display: flex;
     align-items: center;
-    gap: var(--san-space-3);
+    gap: var(--san-space-2);
+  }
+
+  .light-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--san-space-2);
+    height: var(--san-size-control-sm);
+    padding: 0 var(--san-space-2-5);
+    border: var(--san-border-width-sm) solid var(--san-border);
+    border-radius: var(--san-radius-md);
+    background: var(--san-surface-sunken);
+    color: var(--san-text-muted);
+    font: var(--san-type-code-sm);
+    cursor: pointer;
+    transition:
+      border-color var(--san-duration-fast) var(--san-ease-standard),
+      color var(--san-duration-fast) var(--san-ease-standard);
+
+    &:hover {
+      border-color: var(--san-accent);
+      color: var(--san-text);
+    }
+  }
+
+  .light-gem {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: var(--san-radius-full);
+    background: var(--san-accent);
+    box-shadow: 0 0 8px var(--san-accent);
+  }
+
+  .light-name {
+    display: none;
   }
 
   .lang {
@@ -335,6 +392,14 @@ const homeUrl = homeUrlFor(lang);
   }
 
   @media (min-width: 640px) {
+    .controls {
+      gap: var(--san-space-3);
+    }
+
+    .light-name {
+      display: inline;
+    }
+
     .cta {
       display: inline-flex;
     }
@@ -353,10 +418,14 @@ const homeUrl = homeUrlFor(lang);
 </style>
 
 <script>
+  import { RELIT_ATTR, shiftSanctuaryLight } from '../../lib/sanctuary';
+
+  type Flavor = { id: string; name: string; surface: string };
+
   function setupHeader() {
     const toggle = document.getElementById('mobile-menu-toggle');
     const menu = document.getElementById('mobile-menu');
-    const links = document.querySelectorAll('#mobile-menu a');
+    const mobileLinks = document.querySelectorAll('#mobile-menu a');
 
     if (toggle && menu) {
       toggle.addEventListener('click', () => {
@@ -365,12 +434,44 @@ const homeUrl = homeUrlFor(lang);
         menu.hidden = isExpanded;
       });
 
-      links.forEach((link) => {
+      mobileLinks.forEach((link) => {
         link.addEventListener('click', () => {
           toggle.setAttribute('aria-expanded', 'false');
           menu.hidden = true;
         });
       });
+    }
+
+    // Cycle Sanctuary flavor hour from anywhere in the site.
+    const lightToggle = document.getElementById('header-light-toggle');
+    if (lightToggle) {
+      const root = document.documentElement;
+      const label = lightToggle.querySelector<HTMLElement>('.light-name');
+      const flavors: Flavor[] = JSON.parse(lightToggle.dataset.flavors ?? '[]');
+      const themeColors = document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]');
+
+      const syncLight = () => {
+        const current = flavors.find((item) => item.id === root.dataset.sanFlavor);
+        if (label && current) label.textContent = current.name;
+        if (current && root.hasAttribute(RELIT_ATTR)) {
+          for (const meta of themeColors) meta.content = current.surface;
+        }
+      };
+
+      lightToggle.addEventListener('click', () => {
+        const index = flavors.findIndex((item) => item.id === root.dataset.sanFlavor);
+        const next = flavors[(index + 1) % flavors.length];
+        if (!next) return;
+        shiftSanctuaryLight((el) => {
+          el.dataset.sanFlavor = next.id;
+        });
+      });
+
+      new MutationObserver(syncLight).observe(root, {
+        attributes: true,
+        attributeFilter: ['data-san-flavor'],
+      });
+      syncLight();
     }
 
     // Persist language choice when user manually clicks language switch
