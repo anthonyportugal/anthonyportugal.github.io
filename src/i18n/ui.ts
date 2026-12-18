@@ -105,6 +105,13 @@ const en = {
     requires: 'requires',
     optIn: 'Opt-in',
     hint: 'Hover a layer to light up what it brings with it.',
+    previewButton: 'Preview desktop (Wayland)',
+    previewTitle: 'MangoWM Wayland session',
+    previewCaption:
+      'Featured in the official MangoWM showcase — Waybar, Fuzzel, Foot, Yazi and Lazygit themed with Catppuccin Mocha.',
+    previewAlt:
+      'MangoWM desktop with terminal, file manager and Lazygit over a Catppuccin Mocha wallpaper',
+    previewClose: 'Close preview',
   },
   experience: {
     eyebrow: 'Experience',
@@ -313,6 +320,13 @@ const es: UiStrings = {
     requires: 'requiere',
     optIn: 'Opcionales',
     hint: 'Pasa sobre una capa para iluminar lo que trae consigo.',
+    previewButton: 'Ver captura (Wayland)',
+    previewTitle: 'Sesión Wayland en MangoWM',
+    previewCaption:
+      'Destacada en el showcase oficial de MangoWM — Waybar, Fuzzel, Foot, Yazi y Lazygit tematizados con Catppuccin Mocha.',
+    previewAlt:
+      'Escritorio MangoWM con terminal, gestor de archivos y Lazygit sobre fondo Catppuccin Mocha',
+    previewClose: 'Cerrar vista previa',
   },
   experience: {
     eyebrow: 'Experiencia',
@@ -444,4 +458,6 @@ export const links = {
   sanctuaryPlayground: 'https://sanctuary-ds.github.io/playground/',
   apsemble: 'https://apsemble.com',
   apsembleGithub: 'https://github.com/apsemble',
+  mangowmScreenshot:
+    'https://raw.githubusercontent.com/anthonyportugal/dotfiles-mangowm/main/assets/screenshot.webp',
 } as const;
