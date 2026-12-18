@@ -94,6 +94,19 @@ kbd {
   }
 }
 
+/* Cross-document view transitions for multi-page navigation (home <-> case studies). */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: var(--san-duration-fast);
+    animation-timing-function: var(--san-ease-standard);
+  }
+}
+
 /* Text for screen readers only, such as the full language name behind "EN". */
 .sr-only {
   position: absolute;

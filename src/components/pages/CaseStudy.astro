@@ -1,0 +1,358 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Container from '../ui/Container.astro';
+import Button from '../ui/Button.astro';
+import { getLocalized } from '../../lib/content';
+import { caseStudyUrl, projectSlug } from '../../lib/slugs';
+import { homeUrl as homeUrlFor, useUi, type Lang } from '../../i18n/ui';
+
+interface Props {
+  entry: CollectionEntry<'projects'>;
+  lang: Lang;
+}
+
+const { entry, lang } = Astro.props;
+const { data } = entry;
+const slug = projectSlug(entry.id);
+const { Content } = await render(entry);
+const ui = useUi(lang);
+const t = ui.work;
+const homeUrl = homeUrlFor(lang);
+
+const allCases = (await getLocalized('projects', lang))
+  .sort((a, b) => a.data.order - b.data.order)
+  .filter((item) => projectSlug(item.id) !== slug);
+
+const metrics = [data.metric, ...data.metrics];
+const alternatePath = {
+  en: `/work/${slug}/`,
+  es: `/es/work/${slug}/`,
+};
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${data.title} | Anthony Portugal`}
+  description={data.summary}
+  alternatePath={alternatePath}
+>
+  <article class="case-page">
+    <Container>
+      <nav class="crumb" aria-label={t.backToWork}>
+        <a href={`${homeUrl}#work`} class="back-link">
+          <span aria-hidden="true">←</span>
+          <span>{t.backToWork}</span>
+        </a>
+      </nav>
+
+      <header class="case-header">
+        <span class="kicker">
+          {data.category} · {data.period}
+        </span>
+        <h1 class="title" style={`view-transition-name: case-title-${slug}`}>
+          {data.title}
+        </h1>
+        <p class="summary">{data.summary}</p>
+        <p class="meta">
+          {data.role} · {data.organization}
+        </p>
+      </header>
+
+      <section class="highlights" aria-label={t.caseMetricsLabel}>
+        <ul class="metrics-grid">
+          {metrics.map((item) => (
+            <li class="metric-card">
+              <strong>{item.value}</strong>
+              <span>{item.label}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div class="stack-row">
+          <span class="stack-label">{t.caseStackLabel}</span>
+          <ul class="tags">
+            {data.tags.map((tag) => (
+              <li>{tag}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      <aside class="more" aria-labelledby="more-cases-title">
+        <h2 id="more-cases-title" class="more-title">
+          {t.otherCases}
+        </h2>
+        <ul class="more-list">
+          {allCases.map((other) => (
+            <li>
+              <a href={caseStudyUrl(lang, other.id)} class="more-card">
+                <span class="more-kicker">
+                  {other.data.category} · {other.data.period}
+                </span>
+                <strong>{other.data.title}</strong>
+                <span class="more-arrow" aria-hidden="true">
+                  {t.readCase} →
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <div class="cta-row">
+          <Button href={`${homeUrl}#contact`} size="lg">
+            {ui.hero.ctaContact} →
+          </Button>
+          <Button href={`${homeUrl}#work`} size="lg" variant="secondary">
+            {t.backToWork}
+          </Button>
+        </div>
+      </aside>
+    </Container>
+  </article>
+</BaseLayout>
+
+<style>
+  .case-page {
+    padding-block: var(--san-space-12) var(--san-space-24);
+  }
+
+  .crumb {
+    margin-bottom: var(--san-space-8);
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--san-space-2);
+    color: var(--san-text-muted);
+    font: var(--san-type-label-lg);
+    text-decoration: none;
+    transition: color var(--san-duration-fast) var(--san-ease-standard);
+
+    &:hover {
+      color: var(--san-accent-text);
+    }
+  }
+
+  .case-header {
+    max-width: 48rem;
+  }
+
+  .kicker {
+    color: var(--san-accent-text);
+    font: var(--san-type-label-md);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .title {
+    margin: var(--san-space-3) 0 0;
+    font: 500 clamp(2.25rem, 5vw, 3.25rem) / 1.08 var(--san-font-family-display);
+    letter-spacing: var(--san-type-display-md-tracking);
+    text-wrap: balance;
+  }
+
+  .summary {
+    margin: var(--san-space-5) 0 0;
+    color: var(--san-text-muted);
+    font: var(--san-type-body-lg);
+  }
+
+  .meta {
+    margin: var(--san-space-4) 0 0;
+    color: var(--san-text-subtle);
+    font: var(--san-type-code-sm);
+  }
+
+  .highlights {
+    margin-top: var(--san-space-10);
+    padding: var(--san-space-6);
+    border: var(--san-border-width-sm) solid var(--san-border);
+    border-radius: var(--san-radius-xl);
+    background: var(--san-surface-raised-1);
+  }
+
+  .metrics-grid {
+    display: grid;
+    gap: var(--san-space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .metric-card {
+    & strong {
+      display: block;
+      color: var(--san-accent-text);
+      font: var(--san-type-headline-lg);
+    }
+
+    & span {
+      display: block;
+      margin-top: var(--san-space-1);
+      color: var(--san-text-muted);
+      font: var(--san-type-body-sm);
+    }
+  }
+
+  .stack-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--san-space-3);
+    margin-top: var(--san-space-6);
+    padding-top: var(--san-space-6);
+    border-top: var(--san-border-width-sm) solid var(--san-border-subtle);
+  }
+
+  .stack-label {
+    color: var(--san-text-subtle);
+    font: var(--san-type-label-md);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--san-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    & li {
+      padding: var(--san-space-1) var(--san-space-3);
+      border: var(--san-border-width-sm) solid var(--san-border);
+      border-radius: var(--san-radius-full);
+      color: var(--san-text-muted);
+      font: var(--san-type-code-sm);
+    }
+  }
+
+  .prose {
+    max-width: 46rem;
+    margin-top: var(--san-space-12);
+    color: var(--san-text-muted);
+    font: var(--san-type-body-lg);
+
+    & :global(h2) {
+      margin: var(--san-space-10) 0 var(--san-space-4);
+      color: var(--san-text);
+      font: var(--san-type-headline-md);
+      letter-spacing: var(--san-type-headline-lg-tracking);
+    }
+
+    & :global(h2:first-child) {
+      margin-top: 0;
+    }
+
+    & :global(p) {
+      margin: 0 0 var(--san-space-4);
+    }
+
+    & :global(ul) {
+      display: grid;
+      gap: var(--san-space-3);
+      margin: 0 0 var(--san-space-6);
+      padding-left: var(--san-space-5);
+    }
+
+    & :global(li::marker) {
+      color: var(--san-accent);
+    }
+
+    & :global(strong) {
+      color: var(--san-text);
+      font-weight: var(--san-font-weight-semibold);
+    }
+
+    & :global(code) {
+      padding: 0.1em 0.35em;
+      border-radius: var(--san-radius-sm);
+      background: var(--san-surface-raised-1);
+      color: var(--san-accent-text);
+      font: var(--san-type-code-sm);
+    }
+  }
+
+  .more {
+    margin-top: var(--san-space-16);
+    padding-top: var(--san-space-12);
+    border-top: var(--san-border-width-sm) solid var(--san-border-subtle);
+  }
+
+  .more-title {
+    margin: 0 0 var(--san-space-6);
+    color: var(--san-accent-text);
+    font: var(--san-type-label-md);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .more-list {
+    display: grid;
+    gap: var(--san-space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .more-card {
+    display: grid;
+    gap: var(--san-space-2);
+    padding: var(--san-space-6);
+    border: var(--san-border-width-sm) solid var(--san-border);
+    border-radius: var(--san-radius-lg);
+    background: var(--san-surface-raised-1);
+    color: inherit;
+    text-decoration: none;
+    transition:
+      border-color var(--san-duration-fast) var(--san-ease-standard),
+      transform var(--san-duration-fast) var(--san-ease-standard);
+
+    &:hover {
+      border-color: var(--san-accent);
+      transform: translateY(-2px);
+    }
+
+    & strong {
+      font: var(--san-type-title-lg);
+    }
+  }
+
+  .more-kicker {
+    color: var(--san-text-subtle);
+    font: var(--san-type-label-md);
+  }
+
+  .more-arrow {
+    color: var(--san-accent-text);
+    font: var(--san-type-label-md);
+  }
+
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--san-space-3);
+    margin-top: var(--san-space-10);
+  }
+
+  @media (min-width: 768px) {
+    .highlights {
+      padding: var(--san-space-8);
+    }
+
+    .metrics-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .more-list {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>
